@@ -37,6 +37,8 @@
             <action android:name="android.intent.action.MAIN"/>
             <category android:name="android.intent.category.HOME"/>
         </intent>
+        <!-- apps de música con árbol para explorar (MusicBrowser) -->
+        <intent><action android:name="android.media.browse.MediaBrowserService"/></intent>
         <!-- paquetes de íconos -->
         <intent><action android:name="org.adw.launcher.THEMES"/></intent>
         <intent><action android:name="com.gau.go.launcherex.theme"/></intent>

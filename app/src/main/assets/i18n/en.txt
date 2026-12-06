@@ -2135,3 +2135,12 @@ Google Play no está disponible en este dispositivo o en esta cuenta. Abre Play 
 Google Play no pudo completar la compra. Inténtalo de nuevo; no se te cobró nada.	Google Play couldn't complete the purchase. Try again; you weren't charged.
 Detalle	Details
 En tu celular Android (5 o más nuevo): escanea el código o búscala en Google Play.	On your Android phone (5 or newer): scan the code or search for it on Google Play.
+# MusicBrowser (fork 2MC)
+Explorar música	Browse music
+Abrir la app	Open the app
+La app no dejó explorar su música.	The app didn't allow browsing its music.
+Se perdió la conexión con la app.	Lost the connection to the app.
+No hay nada aquí.	Nothing here.
+No se pudo cargar esta lista.	Couldn't load this list.
+No se pudo reproducir.	Couldn't play it.
+Reproducir todo	Play all

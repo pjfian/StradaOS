@@ -4144,7 +4144,7 @@ public class Main extends Activity {
             }
         });
         card.setOnLongClickListener(new View.OnLongClickListener() {
-            public boolean onLongClick(View v) { showPlayerDiag(); return true; }
+            public boolean onLongClick(View v) { onPlayerLongPress(); return true; }
         });
         card.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { openMusicApp(); }
@@ -4821,7 +4821,7 @@ public class Main extends Activity {
                 return true;
             }
         });
-        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
+        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { onPlayerLongPress(); return true; } });
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         renderTrack();
     }
@@ -5428,7 +5428,7 @@ public class Main extends Activity {
                 return true;
             }
         });
-        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
+        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { onPlayerLongPress(); return true; } });
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         renderTrack();
     }
@@ -6109,7 +6109,7 @@ public class Main extends Activity {
                 return true;
             }
         });
-        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
+        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { onPlayerLongPress(); return true; } });
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         // pestaña en el borde izquierdo del mapa para volver a sacarlo (tocarla o deslizarla hacia la derecha)
         FrameLayout tab = new FrameLayout(this);
@@ -6981,7 +6981,7 @@ public class Main extends Activity {
             place(card, next, cx + big / 2 + sp, ctlY + (big - 44) / 2, 44, 44);
         }
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
-        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
+        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { onPlayerLongPress(); return true; } });
         renderTrack();
     }
 
@@ -7929,7 +7929,7 @@ public class Main extends Activity {
             }
         }
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
-        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
+        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { onPlayerLongPress(); return true; } });
         renderTrack();
     }
 
@@ -8528,7 +8528,7 @@ public class Main extends Activity {
                 return true;
             }
         });
-        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
+        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { onPlayerLongPress(); return true; } });
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         renderTrack();
     }
@@ -8880,7 +8880,7 @@ public class Main extends Activity {
                 return true;
             }
         });
-        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
+        card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { onPlayerLongPress(); return true; } });
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         renderTrack();
     }
@@ -9648,7 +9648,7 @@ public class Main extends Activity {
 
     // ── apps preferidas ──
 
-    static final String[] MUSIC_PKGS = {"com.spotify.music", "in.krosbits.musicolet", "com.google.android.apps.youtube.music",
+    static final String[] MUSIC_PKGS = {"com.twomc.music", "com.spotify.music", "in.krosbits.musicolet", "com.google.android.apps.youtube.music",
         "com.maxrave.simpmusic", "com.maxmpz.audioplayer", "org.videolan.vlc", "deezer.android.app", "com.amazon.mp3",
         "com.apple.android.music", "com.soundcloud.android", "com.google.android.youtube", "com.aspiro.tidal", "com.zionhuang.music",
         "it.vfsfitvnm.vimusic", "app.vitune.android", "com.kapp.youtube.final"};
@@ -9700,6 +9700,25 @@ public class Main extends Activity {
             .setMessage(I18n.t("Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:") + "\n\n" + cmd)
             .setPositiveButton("OK", null)
             .show();
+    }
+
+    /**
+     * Toque largo en el reproductor: explorar la música de la app elegida sin salir del inicio (Android 5+, apps con
+     * árbol de Android Auto). Si la app no lo tiene, el diagnóstico del reproductor, como siempre.
+     */
+    private void onPlayerLongPress() {
+        if (SDK >= 21) {
+            String saved = prefs.getString("music_app", null);
+            ComponentName cn = saved != null ? ComponentName.unflattenFromString(saved) : null;
+            String pkg = cn != null ? cn.getPackageName() : firstInstalled(MUSIC_PKGS);
+            if (pkg != null) try {
+                String name = labelOf(cn != null ? saved : pkg);
+                if (MusicBrowser.open(this, pkg, name,
+                        new Runnable() { public void run() { openMusicApp(); } },
+                        new Runnable() { public void run() { showPlayerDiag(); } })) return;
+            } catch (Throwable ignored) { }
+        }
+        showPlayerDiag();
     }
 
     private void openMusicApp() {
