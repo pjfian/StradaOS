@@ -1,0 +1,6 @@
+2026-12-07 07:05:11 · v2.46.0-prueba · Android 9 (API 28) · unknown Android SDK built for x86
+PRUEBA verificar-apk: propio=true otro=false
+
+2026-12-07 07:06:39 · v2.46.0-prueba · Android 9 (API 28) · unknown Android SDK built for x86
+PRUEBA odo-sim: ok=true sumo=7.4492188 esperado=7.450246
+
