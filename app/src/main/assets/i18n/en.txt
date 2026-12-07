@@ -2144,3 +2144,5 @@ No hay nada aquí.	Nothing here.
 No se pudo cargar esta lista.	Couldn't load this list.
 No se pudo reproducir.	Couldn't play it.
 Reproducir todo	Play all
+Encender el Wi-Fi al arrancar	Turn on Wi-Fi at start-up
+Para pantallas que lo apagan cada vez que se apaga el carro (por ejemplo, para el punto de acceso del celular)	For screens that switch it off every time the car turns off (e.g. for your phone's hotspot)

@@ -316,6 +316,7 @@ public class Main extends Activity {
         } catch (Throwable ignored) { }
         maybeWelcomeAtBoot();
         maybeBootApp();
+        WifiOn.onWake(this);
         bt.onPhoneStarted = new Runnable() { public void run() { onPhoneStartedBt(); } };
         bt.onLost = new Runnable() { public void run() { btRouted = false; } };
         h.postDelayed(btTicker, 3000);
@@ -1919,9 +1920,9 @@ public class Main extends Activity {
         if (on && wifiState() == 2) {
             new TB(this, dlg()).setTitle("¿Apagar el Wi-Fi?")
                 .setMessage("La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).")
-                .setPositiveButton("Apagar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { setWifi(wm, false); } })
+                .setPositiveButton("Apagar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { WifiOn.userTurnedOff(); setWifi(wm, false); } })
                 .setNegativeButton("Cancelar", null).show();
-        } else setWifi(wm, !on);
+        } else { if (on) WifiOn.userTurnedOff(); setWifi(wm, !on); }
     }
 
     private void setWifi(android.net.wifi.WifiManager wm, boolean v) {
@@ -13543,6 +13544,13 @@ public class Main extends Activity {
     }
 
     private void catConnection(LinearLayout body) {
+        LinearLayout wf = section(body, "Wi-Fi");
+        toggle(wf, "Encender el Wi-Fi al arrancar", "Para pantallas que lo apagan cada vez que se apaga el carro (por ejemplo, para el punto de acceso del celular)",
+            WifiOn.enabled(this), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean(WifiOn.PREF, i == 1).apply();
+                if (i == 1) WifiOn.onWake(Main.this);
+                showSettings(C_CONN);
+            }});
         LinearLayout c = section(body, "Celular");
         String chosen = prefs.getString("conn_app", null);
         row(c, "Cómo conectar el celular", "La app que se abre al conectar por USB", chosen != null ? labelOf(chosen) : "Preguntar",
@@ -14708,6 +14716,7 @@ public class Main extends Activity {
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
+            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 60000L) WifiOn.onWake(Main.this);
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
                 if (welcomeOn()) showWelcome(-1);
                 runBootApp(1500);
